@@ -1,36 +1,161 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎨 CodeCanvas
 
-## Getting Started
+> *A modern, elegant personal blog for developers and creators*
 
-First, run the development server:
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/Kanadb30/codecanvas)
+
+## ✨ What Makes CodeCanvas Different
+
+CodeCanvas isn't just another blog platform — it's a **developer-first** publishing experience designed with love for the craft.
+
+### 🚀 Why Choose CodeCanvas?
+
+| Feature | CodeCanvas | Traditional Blogs |
+|---------|------------|-------------------|
+| **Markdown-Native** | Full GFM support with live preview | Limited or plugin-based |
+| **Code-First Design** | Syntax highlighting, code blocks built-in | Often an afterthought |
+| **Admin-Only Docs** | Private writing guide for owners | Usually public or missing |
+| **Pinned Posts** | Curate up to 6 featured posts | Typically just "sticky" |
+| **Category-Focused** | Three distinct content pillars | Generic tagging |
+| **Modern Stack** | Next.js 14, React 19, Vercel Postgres | Often outdated tech |
+| **Zero Config Deploy** | One-click Vercel deployment | Complex setup required |
+
+---
+
+## 🎯 Content Pillars
+
+CodeCanvas organizes your thoughts into three distinct categories:
+
+### ⚡ Code Forge `/forge`
+Technical deep-dives, tutorials, and programming insights. Perfect for documenting your learning journey in AI/ML, cybersecurity, algorithms, and more.
+
+### 🎬 Reel & Play `/reel`
+Movie reviews, game recommendations, and entertainment musings. Share your takes on the latest releases or hidden gems.
+
+### ☕ Byte Rambles `/rambles`
+Personal reflections, random thoughts, and life updates. The space where you can be authentically yourself.
+
+---
+
+## 🛠️ Tech Stack
+
+- **Framework**: Next.js 14 (App Router, React 19)
+- **Styling**: Tailwind CSS 4 with custom coder theme
+- **Database**: Vercel Postgres + Drizzle ORM
+- **Auth**: NextAuth.js with secure credentials
+- **Editor**: MDEditor with live preview
+- **Fonts**: Inter (body) + JetBrains Mono (code) + Dancing Script (signature)
+- **Icons**: Lucide React
+
+---
+
+## 🚀 Quick Start
+
+### 1. Clone & Install
+
+```bash
+git clone https://github.com/Kanadb30/codecanvas.git
+cd codecanvas
+npm install
+```
+
+### 2. Environment Setup
+
+Create `.env.local` from the example:
+
+```bash
+cp .env.example .env.local
+```
+
+Then configure your environment variables:
+
+```env
+# Database (Vercel Postgres or Neon)
+DATABASE_URL=postgresql://user:pass@host/db
+
+# NextAuth
+NEXTAUTH_SECRET=your-32-char-secret
+NEXTAUTH_URL=http://localhost:3000
+
+# Admin Credentials
+ADMIN_EMAIL=your-email@example.com
+ADMIN_PASSWORD_HASH=$2b$10$your-bcrypt-hash
+```
+
+**Generate a password hash:**
+```bash
+node -e "console.log(require('bcryptjs').hashSync('your-password', 10))"
+```
+
+### 3. Database Setup
+
+```bash
+npm run db:push
+```
+
+### 4. Start Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit **http://localhost:3000** 🎉
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🔐 Admin Access
 
-## Learn More
+Access the admin panel at `/admin/login` using the credentials you configured in `.env.local`.
 
-To learn more about Next.js, take a look at the following resources:
+> ⚠️ **Security Note**: Admin credentials are stored as environment variables. Never commit `.env.local` to version control.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📁 Project Structure
 
-## Deploy on Vercel
+```
+src/
+├── app/
+│   ├── admin/       # Dashboard, login, new post
+│   ├── api/auth/    # NextAuth configuration
+│   ├── blog/[slug]/ # Dynamic post pages
+│   ├── forge/       # Tech category
+│   ├── reel/        # Entertainment category
+│   ├── rambles/     # Personal category
+│   ├── search/      # Search functionality
+│   └── docs/        # Admin-only markdown guide
+├── components/      # Header, Footer, etc.
+├── db/              # Drizzle schema & config
+└── lib/             # Server actions
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🎨 Design Philosophy
+
+- **Light Mode First**: Clean, distraction-free reading
+- **Code Aesthetics**: Monospace headings, syntax highlighting
+- **Subtle Animations**: Smooth fades and hovers
+- **Responsive**: Beautiful on all devices
+- **Accessible**: Semantic HTML, proper contrast
+
+---
+
+## 📦 Deploy to Vercel
+
+1. Push to GitHub
+2. Import in Vercel
+3. Add environment variables (including `ADMIN_EMAIL` and `ADMIN_PASSWORD_HASH`)
+4. Deploy! ✨
+
+---
+
+## 📄 License
+
+MIT © Kanad Bajpai
+
+---
+
+<p align="center">
+  Made with ❤️ by <strong>Kanad</strong>
+</p>

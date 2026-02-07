@@ -1,0 +1,105 @@
+You are an expert full-stack developer specializing in Next.js 14 (App Router), Tailwind CSS, and modern web experiences. Generate a complete, production-ready Next.js project for a personal multi-page blog website that is ready for one-click deployment on Vercel.
+
+### Project Requirements
+
+**Site Name**  
+Choose a modern, catchy, programming-related name (examples: CodeCanvas, ByteVerse, DevLogix, AlgoEcho, ScriptSphere). Use this name in the site title, header, and metadata.
+
+**Overall Design**  
+- Light theme with a clean, modern "coder" vibe: sans-serif primary font, monospace for code/headings, subtle grid/accent lines, minimal colors (white/gray base + one vibrant accent like teal or purple).  
+- Fully responsive.  
+- Use anime.js for all page transitions, hover effects, and scroll animations (smooth fades, slides, scale-ins).  
+- Global header with site name, navigation links (Home, categories, Search, Docs), and dark mode toggle optional but not required (keep light only).  
+- Nice footer with copyright, GitHub link, and subtle animation.
+
+**Homepage (/)**  
+- Hero/About section titled "Who I Am":  
+  Use this exact 1-2 line description based on https://github.com/Kanadb30:  
+  "Kanad Bajpai – Technology enthusiast passionate about AI/ML, Cybersecurity, and building efficient algorithms and secure systems."  
+  Include a rounded profile avatar (use the GitHub avatar URL: https://avatars.githubusercontent.com/u/124093950?v=4 or similar).  
+- Below: "Pinned Posts" grid showing 3–6 pinned blog cards (title, excerpt, date, tags, thumbnail if any).  
+- Smooth anime.js entrance animations.
+
+**Blog Categories**  
+Divide blogs into exactly three catchy categories with these suggested names (you may refine slightly if better):  
+1. Tech & Studies → "Code Forge"  
+2. Entertainment Reviews → "Reel & Play"  
+3. Random/Personal → "Byte Rambles"  
+
+Create separate category pages (/forge, /reel, /rambles) listing all posts in that category, with filters by tags.
+
+**Blog Features**  
+- Individual blog pages (/blog/[slug]) rendered from Markdown/MDX with beautiful typography, code highlighting (use shiki or prism), responsive images, and table support.  
+- All blog list pages show cards with title, date, category badge, tags, short excerpt, read time.
+
+**Content Editor (Markdown)**  
+- Blog content is stored and written in Markdown.  
+- Support standard Markdown + GitHub-flavored (code blocks with language, tables, task lists, hyperlinks, images via URL).  
+- No built-in image upload – users should host images externally and paste URLs.
+
+**Admin Features (Protected)**  
+Authentication:  
+- Use NextAuth.js with Credentials provider.  
+- Hardcoded single user: email "kanadb@iitbhilai.ac.in", password "Arpan306@".  
+- Secure: hash password with bcrypt, use secure session cookies.  
+- Protected routes under /admin (redirect to login if not authenticated).  
+- Simple modern login page with email/password fields and subtle anime.js effects.
+
+Add New Blog (/admin/new):  
+- Form with:  
+  - Dropdown for category (the three catchy names).  
+  - Title input.  
+  - Tags input (comma-separated or chip input, multi-select).  
+  - Large Markdown editor (use @uiw/react-md-editor or similar – must support live preview, code blocks, image insertion via URL, bold/italic/lists/links).  
+  - Submit button → server action saves the post.  
+- Live preview pane beside the editor.
+
+Pin Blogs:  
+- Admin dashboard (/admin) listing all posts with a "Pin/Unpin" toggle button. Max 6 pinned posts. Pinned posts appear on homepage.
+
+**Search Functionality**  
+- Global search bar in header.  
+- Search page (/search) or modal with:  
+  - Autocomplete suggestions while typing (title + tag matches).  
+  - Option to filter by tags.  
+  - Display 5–10 most-used/recent tags as clickable chips below the search bar for quick filtering.  
+- Results show blog cards.
+
+**Documentation Page (/docs or /markdown-guide)**  
+- Static page explaining how to write blog content in Markdown:  
+  - Code blocks (```language),  
+  - Images (![]()),  
+  - Hyperlinks,  
+  - Headings, lists, tables, etc.  
+  - With live examples and anime.js reveal animations.
+
+**Data Storage**  
+- Use @vercel/postgres (Vercel Postgres) with Drizzle ORM for storing blog posts (fields: id, slug, title, content (markdown string), category, tags (string[]), date, pinned boolean, excerpt optional).  
+- Provide clear schema and migration instructions.  
+- Include env var requirements (DATABASE_URL).
+
+**Deployment**  
+- Make the project fully Vercel-ready:  
+  - vercel.json if needed,  
+  - Proper build settings,  
+  - Server actions for mutations,  
+  - Revalidation after post creation/pinning.  
+- Include a README.md with:  
+  - One-click Vercel deploy button instructions,  
+  - Required env vars (DATABASE_URL, NEXTAUTH_SECRET),  
+  - How to set up Vercel Postgres,  
+  - Initial seed (optional empty DB is fine).
+
+**Tech Stack Summary**  
+- Next.js 14 App Router  
+- Tailwind CSS  
+- TypeScript  
+- NextAuth.js (credentials)  
+- @vercel/postgres + Drizzle ORM  
+- anime.js for animations  
+- react-markdown + remark-gfm + rehype-raw for rendering  
+- shiki or prism for code highlighting  
+- @uiw/react-md-editor or similar Markdown editor with preview  
+- lucide-react or heroicons for icons
+
+Generate the full project structure with all necessary files and code. Output the code in a clear, organized format with file paths (e.g., app/page.tsx, app/admin/... etc.). Ensure everything works out of the box after env vars are set and DB is connected.
